@@ -1,0 +1,20 @@
+[project]
+name = "first-fullstack-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Martin", email = "31234495+mwokozi@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.168.5",
+    "python-multipart>=0.0.37",
+]
+
+[project.scripts]
+first-fullstack-project = "first_fullstack_project:main"
+
+[build-system]
+requires = ["uv_build>=0.12.24,<0.13.0"]
+build-backend = "uv_build"

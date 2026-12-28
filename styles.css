@@ -1,0 +1,19 @@
+body {                      /* the whole page */
+  font-family: system-ui;   /* use the OS font */
+  max-width: 30rem;         /* limit the width */
+  margin: 2rem auto;        /* space above and below, centred */
+}                           /* end of rule */
+
+form {                      /* every <form> */
+  display: flex;            /* lay children out in a row */
+  gap: 0.5rem;              /* space between them */
+}                           /* end of rule */
+
+#name {                     /* the element with id="name" */
+  flex: 1;                  /* take the leftover width */
+}                           /* end of rule */
+
+#users li {                 /* each <li> inside #users */
+  padding: 0.5rem;          /* space inside the item */
+  border-bottom: 1px solid #ccc; /* divider line */
+}                           /* end of rule */
