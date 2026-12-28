@@ -14,29 +14,6 @@
   </form> <!-- end of form -->
   <ul id="users"></ul> <!-- filled by JavaScript -->
 
-  <script> // JavaScript starts
-    const list = document.querySelector("#users"); // find the list
-
-    async function loadUsers() { // fetch and display users
-      const response = await fetch("/users"); // GET /users
-      const users = await response.json(); // parse JSON
-      list.replaceChildren(); // clear the list
-      for (const user of users) { // loop over users
-        const item = document.createElement("li"); // new list item
-        item.textContent = user.name ?? user; // set its text safely
-        const index = users.indexOf(user); // position in the list
-        const button = document.createElement("button"); // new button
-        button.textContent = "Delete"; // its label
-        button.addEventListener("click", async () => { // run on click
-        const response = await fetch(`/users/${index}`, { method: "DELETE" }); // ask the server
-        if (response.ok) await loadUsers(); // re-render on success
-}); // end of listener
-        item.append(button); // put the button inside the <li> 
-        list.append(item); // add to the page
-      } // end of loop
-    } // end of function
-
-    loadUsers(); // run on page load
-  </script> <!-- JavaScript ends -->
+  <script src="/app.js" defer></script> <!-- runs after the HTML is parsed -->
 </body> <!-- end of content -->
 </html> <!-- end of document -->
